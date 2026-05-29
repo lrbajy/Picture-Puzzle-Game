@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Picture puzzle game</title>
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+        <h2 class="sr-only">Picture Puzzle — slide tiles to reconstruct the image</h2>
+
+        <div id="app">
+          <div class="header">
+            <span class="logo">puz<span>zle</span></span>
+            <span class="tagline">slide puzzle</span>
+          </div>
+
+          <div class="panel">
+            <div class="controls-row">
+              <label class="upload-label" for="upload">
+                <i class="ti ti-photo-up" aria-hidden="true"></i> choose image
+                <span class="filename" id="fname">no file chosen</span>
+              </label>
+              <input type="file" id="upload" accept="image/*" />
+              <div style="display:flex;align-items:center;gap:6px">
+                <span class="opt-label">grid</span>
+                <div class="size-group" id="size-group">
+                  <button class="size-btn" data-size="3">3×3</button>
+                  <button class="size-btn active" data-size="4">4×4</button>
+                  <button class="size-btn" data-size="5">5×5</button>
+                </div>
+              </div>
+              <button class="btn-start" id="start-btn" onclick="startGame()">
+                <i class="ti ti-player-play" style="font-size:12px;vertical-align:-1px" aria-hidden="true"></i> start
+              </button>
+            </div>
+            <div class="divider"></div>
+            <div class="options-row">
+              <span class="opt-label">show numbers</span>
+              <input type="checkbox" id="num-toggle" />
+              <span class="opt-label" style="margin-left:8px">hint moves</span>
+              <input type="checkbox" id="hint-toggle" checked />
+              <button class="btn-ghost" id="shuffle-btn" style="margin-left:auto;display:none" onclick="shuffleBoard()">
+                <i class="ti ti-refresh" style="font-size:13px;vertical-align:-1px" aria-hidden="true"></i> shuffle
+              </button>
+            </div>
+          </div>
+
+          <div class="stats-row" id="stats-row" style="display:none">
+            <div class="stat"><div class="stat-label">moves</div><div class="stat-val" id="stat-moves">0</div></div>
+            <div class="stat"><div class="stat-label">time</div><div class="stat-val" id="stat-time">0:00</div></div>
+            <div class="stat"><div class="stat-label">best</div><div class="stat-val hi" id="stat-best">—</div></div>
+          </div>
+
+          <div id="board-wrap">
+            <div id="no-img-msg">
+              <i class="ti ti-puzzle" aria-hidden="true"></i>
+              upload an image and press start
+            </div>
+            <div id="board" style="display:none"></div>
+            <button id="preview-toggle" onmousedown="showPreview(true)" onmouseup="showPreview(false)" onmouseleave="showPreview(false)" ontouchstart="showPreview(true)" ontouchend="showPreview(false)">
+              <i class="ti ti-eye" style="font-size:12px;vertical-align:-1px" aria-hidden="true"></i> hold to peek
+            </button>
+            <div id="preview-overlay"><img id="preview-img" src="" alt="full image preview" /></div>
+          </div>
+
+          <div class="win-banner" id="win-banner">
+            <div class="trophy">🎉</div>
+            <strong id="win-msg">puzzle solved!</strong>
+            <p id="win-detail"></p>
+            <button class="btn-start" style="margin-top:12px" onclick="startGame()">play again</button>
+          </div>
+        </div>
+
+        <script src="script.js"></script>
+  </body>
+</html>
